@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: linear-gradient(270deg, #2193b0, #6dd5ed, #ff9800, #e65100);
+      background-size: 800% 800%;
+      animation: moveGradient 15s ease infinite;
+      color: white;
+    }
+
+    @keyframes moveGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      text-shadow: 0 0 10px #000;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      width: 100%;
+      height: 320px;
+      perspective: 1000px;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.8s;
+    }
+
+    .card.flip .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      overflow: hidden;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .front {
+      background: #fff;
+      color: #333;
+    }
+
+    .front img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .back {
+      background: #2193b0;
+      color: white;
+      transform: rotateY(180deg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .price {
+      color: #e65100;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      background: #ff9800;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+      margin: 5px;
+    }
+
+    button:hover {
+      background: #e65100;
+      transform: scale(1.1);
+    }
+
+    .total {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 22px;
+      font-weight: bold;
+      color: #fff;
+      text-shadow: 0 0 10px #000;
+    }
+  </style>
+</head>
+<body>
+  <h1>🛍️ Your Cart</h1>
+  <div class="grid" id="cartGrid"></div>
+  <div class="total" id="totalPrice">Total: ₹0</div>
+
+  <script>
+    function loadCart(){
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      let grid = document.getElementById("cartGrid");
+      grid.innerHTML = "";
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        total += item.price;
+        let card = `
+          <div class="card" onclick="flipCard(this)">
+            <div class="card-inner">
+              <div class="card-face front">
+                <img src="https://via.placeholder.com/250x150" alt="${item.product}">
+                <h3>${item.product}</h3>
+                <p class="price">₹${item.price}</p>
+                <p>Click to flip for actions</p>
+              </div>
+              <div class="card-face back">
+                <h3>${item.product}</h3>
+                <button onclick="removeItem(${index}); event.stopPropagation();">Remove</button>
+                <button onclick="checkout('${item.product}'); event.stopPropagation();">Checkout</button>
+              </div>
+            </div>
+          </div>
+        `;
+        grid.innerHTML += card;
+      });
+
+      document.getElementById("totalPrice").innerText = "Total: ₹" + total;
+    }
+
+    function flipCard(card){
+      card.classList.toggle("flip");
+    }
+
+    function removeItem(index){
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.splice(index, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      loadCart();
+    }
+
+    function checkout(product){
+      alert("Proceeding to checkout for " + product);
+      // Later: redirect to payment page
+    }
+
+    loadCart();
+  </script>
+</body>
+</html>

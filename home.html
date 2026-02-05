@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Commerce Home</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: linear-gradient(270deg, #2193b0, #6dd5ed, #ff9800, #e65100);
+      background-size: 800% 800%;
+      animation: moveGradient 15s ease infinite;
+      color: white;
+    }
+
+    @keyframes moveGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Sticky header */
+    header {
+      position: sticky;
+      top: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background: rgba(0,0,0,0.6);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+      z-index: 1000;
+    }
+
+    .site-title {
+      font-size: 22px;
+      font-weight: bold;
+      animation: glowText 2s infinite alternate;
+    }
+
+    @keyframes glowText {
+      from { text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff; }
+      to { text-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff; }
+    }
+
+    .search-bar {
+      flex-grow: 1;
+      display: flex;
+      justify-content: center;
+    }
+
+    .search-bar input {
+      padding: 8px;
+      width: 250px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .search-bar input:focus {
+      box-shadow: 0 0 10px #00ffff;
+    }
+
+    .search-bar button {
+      padding: 8px 12px;
+      margin-left: 10px;
+      border: none;
+      border-radius: 5px;
+      background: #ff9800;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .search-bar button:hover {
+      background: #e65100;
+      transform: scale(1.1);
+    }
+
+    .user-cart {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .cart-icon {
+      font-size: 22px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .cart-icon:hover {
+      transform: scale(1.2);
+    }
+
+    /* Hero banner */
+    .banner {
+      text-align: center;
+      padding: 60px 20px;
+      background: rgba(0,0,0,0.5);
+      margin: 30px auto;
+      border-radius: 12px;
+      max-width: 900px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+    }
+
+    .banner h2 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .banner button {
+      margin-top: 20px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #ff9800;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .banner button:hover {
+      background: #e65100;
+      transform: scale(1.1);
+    }
+
+    /* Essential products grid */
+    .products {
+      width: 90%;
+      margin: 40px auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #fff;
+      color: #333;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      text-align: center;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 15px;
+    }
+
+    .card-content h3 {
+      margin: 10px 0;
+      color: #2193b0;
+    }
+
+    .price {
+      color: #e65100;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .card-content button {
+      padding: 10px 15px;
+      border: none;
+      background: #2193b0;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .card-content button:hover {
+      background: #6dd5ed;
+      color: #000;
+      transform: scale(1.1);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: rgba(0,0,0,0.6);
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.5);
+    }
+
+    footer button {
+      margin: 0 10px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #ff9800;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.3s, background 0.3s, box-shadow 0.3s;
+    }
+
+    footer button:hover {
+      transform: scale(1.2) rotate(3deg);
+      background: #e65100;
+      box-shadow: 0 0 15px #ff9800;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="site-title">🏠 SHOPit</div>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search products...">
+      <button onclick="searchProduct()">Search</button>
+    </div>
+    <div class="user-cart">
+      <span id="welcomeMessage"></span>
+      <span class="cart-icon" onclick="goTo('cart.html')">🛒</span>
+    </div>
+  </header>
+
+  <!-- Hero banner -->
+  <div class="banner">
+    <h2>🔥 Big Sale Today!</h2>
+    <p>Get up to 50% off on essential items</p>
+    <button onclick="goTo('products.html')">Shop Now</button>
+  </div>
+
+  <!-- Essential products section -->
+  <div class="products" id="essentialProducts">
+    <div class="card">
+      <img src="https://via.placeholder.com/250x180" alt="Product 1">
+      <div class="card-content">
+        <h3>Essential Product 1</h3>
+        <p class="price">₹499</p>
+        <button onclick="addToCart('Essential Product 1', 499)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://via.placeholder.com/250x180" alt="Product 2">
+      <div class="card-content">
+        <h3>Essential Product 2</h3>
+        <p class="price">₹799</p>
+        <button onclick="addToCart('Essential Product 2', 799)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://via.placeholder.com/250x180" alt="Product 3">
+      <div class="card-content">
+        <h3>Essential Product 3</h3>
+        <p class="price">₹999</p>
+        <button onclick="addToCart('Essential Product 3', 999)">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <button onclick="goTo('products.html')">🛒 Products</button>
+    <button onclick="goTo('cart.html')">🛍️ Cart</button>
+    <button onclick="logout()">🚪 Logout</button>
+  </footer>
+
+  <script>
+    const username = localStorage.getItem("username");
+    
+  if(username){
+    document.getElementById("welcomeMessage").innerText = "Hello, " + username + " 👋";
+  } else {
+    window.location.href = "login.html"; // redirect if not logged in
+  }
+
+  // Logout function
+  function logout(){
+    localStorage.removeItem("username");
+    localStorage.removeItem("cart"); // optional: clear cart on logout
+    window.location.href = "login.html";
+  }
+
+  // Navigation function
+  function goTo(page){
+    window.location.href = page;
+  }
+
+  // Search function
+  function searchProduct(){
+    const query = document.getElementById("searchInput").value;
+    if(query){
+      alert("Searching for: " + query);
+      // Later: redirect to products.html with filter applied
+      // Example: window.location.href = "products.html?search=" + encodeURIComponent(query);
+    } else {
+      alert("Please enter a product name!");
+    }
+  }
+
+  // Add to cart function
+  function addToCart(product, price){
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.push({product, price});
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert(product + " added to cart!");
+  }
+</script>
